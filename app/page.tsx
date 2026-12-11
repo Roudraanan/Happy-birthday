@@ -1,19 +1,21 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 export default function Home() {
   const [accepted, setAccepted] = useState(false);
-  const [pos, setPos] = useState(null);
-  const boxRef = useRef(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
   const moveNo = () => {
     const btnW = 110;
     const btnH = 50;
-    const maxX = window.innerWidth - btnW - 10;
-    const maxY = window.innerHeight - btnH - 10;
-    const x = Math.max(10, Math.random() * maxX);
-    const y = Math.max(10, Math.random() * maxY);
+
+    const maxX = Math.max(10, window.innerWidth - btnW - 10);
+    const maxY = Math.max(10, window.innerHeight - btnH - 10);
+
+    const x = 10 + Math.random() * (maxX - 10);
+    const y = 10 + Math.random() * (maxY - 10);
+
     setPos({ x, y });
   };
 
@@ -29,24 +31,29 @@ export default function Home() {
   return (
     <main className="screen">
       <h1 className="title">Do you want your surprise? 🎁</h1>
-      <div className="buttons" ref={boxRef}>
+
+      <div className="buttons">
         <button className="btn yes" onClick={() => setAccepted(true)}>
           Yes
         </button>
+
         <button
           className="btn no"
           style={
-            pos ? { position: "fixed", left: pos.x, top: pos.y } : undefined
+            pos
+              ? {
+                  position: "fixed",
+                  left: pos.x,
+                  top: pos.y,
+                }
+              : undefined
           }
           onMouseEnter={moveNo}
           onTouchStart={(e) => {
             e.preventDefault();
             moveNo();
           }}
-          onClick={(e) => {
-            e.preventDefault();
-            moveNo();
-          }}
+          onClick={moveNo}
         >
           No
         </button>
